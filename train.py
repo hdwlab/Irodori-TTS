@@ -22,16 +22,16 @@ from torch.utils.data import DistributedSampler, Sampler
 from torchdata.stateful_dataloader import StatefulDataLoader
 from torchdata.stateful_dataloader.sampler import StatefulDistributedSampler
 
-from irodori_tts.config import (
+from irodori_tts_v4.config import (
     ModelConfig,
     TrainConfig,
     dump_configs,
     load_config_yaml,
     merge_dataclass_overrides,
 )
-from irodori_tts.dataset import LatentTextDataset, TTSCollator, _ManifestIndex
-from irodori_tts.duration import set_duration_has_speaker_feature
-from irodori_tts.lora import (
+from irodori_tts_v4.dataset import LatentTextDataset, TTSCollator, _ManifestIndex
+from irodori_tts_v4.duration import set_duration_has_speaker_feature
+from irodori_tts_v4.lora import (
     LORA_METADATA_NAME,
     LORA_TARGET_PRESETS,
     LORA_TRAIN_CONFIG_FIELDS,
@@ -42,7 +42,7 @@ from irodori_tts.lora import (
     load_lora_adapter,
     train_config_uses_lora,
 )
-from irodori_tts.meanflow import (
+from irodori_tts_v4.meanflow import (
     EncodedConditions,
     adaptive_meanflow_loss,
     apply_condition_profile,
@@ -51,33 +51,33 @@ from irodori_tts.meanflow import (
     index_conditions,
     sample_meanflow_interval,
 )
-from irodori_tts.model import (
+from irodori_tts_v4.model import (
     DURATION_ARCHITECTURES,
     DURATION_CAPTION_FUSIONS,
     DURATION_CAPTION_POOLINGS,
     DURATION_SPEAKER_FUSIONS,
     TextToLatentRFDiT,
 )
-from irodori_tts.optim import (
+from irodori_tts_v4.optim import (
     build_optimizer,
     build_scheduler,
     current_lr,
     current_pretrained_text_encoder_lr,
 )
-from irodori_tts.progress import TrainProgress
-from irodori_tts.rf import (
+from irodori_tts_v4.progress import TrainProgress
+from irodori_tts_v4.rf import (
     rf_interpolate,
     rf_velocity_target,
     sample_logit_normal_t,
     sample_stratified_logit_normal_t,
 )
-from irodori_tts.speaker_inversion import (
+from irodori_tts_v4.speaker_inversion import (
     SPEAKER_EMBEDDING_KEY,
     SPEAKER_INVERSION_SAFETENSORS_SUFFIX,
     load_speaker_inversion_payload,
     save_speaker_inversion_checkpoint,
 )
-from irodori_tts.tokenizer import PretrainedTextTokenizer
+from irodori_tts_v4.tokenizer import PretrainedTextTokenizer
 
 WANDB_MODES = {"online", "offline", "disabled"}
 TRAIN_MODES = {"rf", "duration_only", "meanflow_distill"}
@@ -904,7 +904,7 @@ def _load_model_state_from_checkpoint(
         text_encoder_config = None
         with safe_open(str(path), framework="pt", device="cpu") as handle:
             metadata = dict(handle.metadata() or {})
-        from irodori_tts.quantization import parse_quantization_metadata
+        from irodori_tts_v4.quantization import parse_quantization_metadata
 
         if parse_quantization_metadata(metadata) is not None:
             raise ValueError(

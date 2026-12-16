@@ -9,10 +9,10 @@ import torch
 from safetensors import safe_open
 from safetensors.torch import save_file
 
-from irodori_tts.config import ModelConfig, merge_dataclass_overrides
-from irodori_tts.inference_runtime import _load_checkpoint_for_inference
-from irodori_tts.model import TextToLatentRFDiT
-from irodori_tts.quantization import (
+from irodori_tts_v4.config import ModelConfig, merge_dataclass_overrides
+from irodori_tts_v4.inference_runtime import _load_checkpoint_for_inference
+from irodori_tts_v4.model import TextToLatentRFDiT
+from irodori_tts_v4.quantization import (
     DEFAULT_INT4_GROUP_SIZE,
     INT4_GROUP_SIZES,
     QUANTIZATION_CLI_CHOICES,

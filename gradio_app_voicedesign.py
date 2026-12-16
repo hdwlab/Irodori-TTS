@@ -7,8 +7,8 @@ from pathlib import Path
 
 import gradio as gr
 
-from irodori_tts.gradio_emoji_palette import EMOJI_PALETTE_CSS, build_emoji_palette
-from irodori_tts.inference_runtime import (
+from irodori_tts_v4.gradio_emoji_palette import EMOJI_PALETTE_CSS, build_emoji_palette
+from irodori_tts_v4.inference_runtime import (
     RuntimeKey,
     SamplingRequest,
     clear_cached_runtime,
@@ -19,7 +19,7 @@ from irodori_tts.inference_runtime import (
     list_available_runtime_precisions,
     save_wav,
 )
-from irodori_tts.speaker_inversion import is_speaker_inversion_safetensors_path
+from irodori_tts_v4.speaker_inversion import is_speaker_inversion_safetensors_path
 
 MAX_GRADIO_CANDIDATES = 32
 GRADIO_AUDIO_COLS_PER_ROW = 8

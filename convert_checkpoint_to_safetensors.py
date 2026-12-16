@@ -14,17 +14,17 @@ from typing import Any
 import torch
 from safetensors.torch import save_file
 
-from irodori_tts.config import ModelConfig, merge_dataclass_overrides
-from irodori_tts.inference_runtime import _load_checkpoint_for_inference
-from irodori_tts.lora import (
+from irodori_tts_v4.config import ModelConfig, merge_dataclass_overrides
+from irodori_tts_v4.inference_runtime import _load_checkpoint_for_inference
+from irodori_tts_v4.lora import (
     LORA_METADATA_NAME,
     LORA_TRAINER_STATE_NAME,
     checkpoint_state_uses_lora,
     is_lora_adapter_dir,
     load_lora_adapter,
 )
-from irodori_tts.model import TextToLatentRFDiT
-from irodori_tts.quantization import is_torchao_quantized_state_dict
+from irodori_tts_v4.model import TextToLatentRFDiT
+from irodori_tts_v4.quantization import is_torchao_quantized_state_dict
 
 CONFIG_META_KEY = "config_json"
 TEXT_ENCODER_CONFIG_META_KEY = "text_encoder_config_json"

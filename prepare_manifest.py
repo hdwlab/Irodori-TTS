@@ -20,8 +20,8 @@ import torch.multiprocessing as mp
 from datasets import Audio, load_dataset
 from tqdm import tqdm
 
-from irodori_tts.codec import DACVAECodec
-from irodori_tts.text_normalization import normalize_text
+from irodori_tts_v4.codec import DACVAECodec
+from irodori_tts_v4.text_normalization import normalize_text
 
 
 def _coerce_text(value: Any) -> str:

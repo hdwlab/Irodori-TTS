@@ -5,7 +5,7 @@ import argparse
 import math
 from pathlib import Path
 
-from irodori_tts.inference_runtime import (
+from irodori_tts_v4.inference_runtime import (
     InferenceRuntime,
     RuntimeKey,
     SamplingRequest,
@@ -343,7 +343,7 @@ def main() -> None:
         choices=("on", "off"),
         default="off",
         help=(
-            "Two-pass synthesis (see irodori_tts/length_check.py). When the duration prediction is "
+            "Two-pass synthesis (see irodori_tts_v4/length_check.py). When the duration prediction is "
             "longer than the text needs, measure where the model finished reading from the first pass's "
             "attention and re-synthesize with the same seed at that length. RF v4.1-Small with "
             "independent CFG only; ignored when --seconds is given or with more than one candidate."
@@ -466,7 +466,7 @@ def main() -> None:
 
     synthesize = runtime.synthesize
     if args.length_check == "on":
-        from irodori_tts import length_check
+        from irodori_tts_v4 import length_check
 
         def synthesize(request, log_fn=None):
             result, info = length_check.synthesize(runtime, request, log_fn=log_fn)
